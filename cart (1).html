@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JEWELORA Shopping Cart - Review your selected jewellery pieces and proceed to checkout.">
+  <title>Shopping Cart | JEWELORA</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">💎</span>
+        <div>
+          <span class="logo-text">JEWELORA</span>
+          <span class="logo-tagline">Elegance in Every Sparkle</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Gold <span class="arrow">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="gold-rings.html"><span class="dd-icon">💍</span> Gold Rings</a></li>
+            <li><a href="gold-necklaces.html"><span class="dd-icon">📿</span> Gold Necklaces</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Silver <span class="arrow">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="silver-rings.html"><span class="dd-icon">💍</span> Silver Rings</a></li>
+            <li><a href="silver-necklaces.html"><span class="dd-icon">📿</span> Silver Necklaces</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Collections <span class="arrow">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="earrings.html"><span class="dd-icon">✨</span> Earrings</a></li>
+            <li><a href="bracelets.html"><span class="dd-icon">⌚</span> Bracelets</a></li>
+            <li><a href="anklets.html"><span class="dd-icon">💫</span> Anklets</a></li>
+            <li><a href="pendant-sets.html"><span class="dd-icon">💎</span> Pendant Sets</a></li>
+            <li><a href="wedding-collection.html"><span class="dd-icon">👑</span> Wedding</a></li>
+            <li><a href="daily-wear.html"><span class="dd-icon">🌸</span> Daily Wear</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-action-btn" onclick="openSearch()" aria-label="Search">🔍</button>
+        <button class="nav-action-btn theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+        <a href="cart.html" class="nav-action-btn" aria-label="Shopping cart">
+          🛒
+          <span class="cart-count" style="display:none">0</span>
+        </a>
+        <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== SEARCH OVERLAY ===== -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" placeholder="Search for jewellery..." aria-label="Search products">
+      <button class="search-close" onclick="closeSearch()">✕</button>
+      <div class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ===== CART SECTION ===== -->
+  <section class="cart-section">
+    <div class="container">
+      <div class="cart-header">
+        <h1>Shopping Cart 🛒</h1>
+        <p id="cartItemCount">0 items</p>
+      </div>
+
+      <!-- Empty Cart -->
+      <div class="cart-empty" id="cartEmpty" style="display:none">
+        <div class="empty-icon">🛒</div>
+        <h2>Your Cart is Empty</h2>
+        <p>Looks like you haven't added any jewellery yet. Explore our collections and find something you love!</p>
+        <a href="index.html" class="btn btn-gold btn-lg">Continue Shopping</a>
+      </div>
+
+      <!-- Cart Layout -->
+      <div class="cart-layout" style="display:none">
+        <!-- Cart Items -->
+        <div class="cart-items" id="cartItems"></div>
+
+        <!-- Cart Summary -->
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span class="label">Subtotal</span>
+            <span class="value" id="cartSubtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Shipping</span>
+            <span class="value" id="cartShipping">₹99</span>
+          </div>
+          <div class="summary-row" style="font-size:12px">
+            <span class="label" style="color:var(--gold-dark)">Free shipping on orders above ₹2,000</span>
+          </div>
+          <div class="promo-code">
+            <input type="text" placeholder="Promo code" aria-label="Promo code">
+            <button class="btn btn-dark btn-sm" onclick="showToast('Promo code applied!','🎉')">Apply</button>
+          </div>
+          <div class="summary-row total">
+            <span class="label">Total</span>
+            <span class="value" id="cartTotal">₹0</span>
+          </div>
+          <button class="btn btn-gold btn-full btn-lg" onclick="showCheckout()" style="margin-top:16px">
+            Proceed to Checkout
+          </button>
+          <a href="index.html" style="display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--text-muted)">← Continue Shopping</a>
+        </div>
+      </div>
+
+      <!-- Checkout Form -->
+      <div class="checkout-form" id="checkoutForm">
+        <h3>Checkout 📋</h3>
+        <form onsubmit="handleCheckout(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkName">Full Name *</label>
+              <input type="text" id="checkName" placeholder="Your full name" required>
+              <p class="form-error">Please enter your name</p>
+            </div>
+            <div class="form-group">
+              <label for="checkEmail">Email Address *</label>
+              <input type="email" id="checkEmail" placeholder="you@example.com" required>
+              <p class="form-error">Please enter a valid email</p>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkPhone">Phone Number *</label>
+              <input type="tel" id="checkPhone" placeholder="10-digit mobile number" required>
+              <p class="form-error">Please enter a valid 10-digit phone number</p>
+            </div>
+            <div class="form-group">
+              <label for="checkPincode">Pincode *</label>
+              <input type="text" id="checkPincode" placeholder="6-digit pincode" required>
+              <p class="form-error">Please enter your pincode</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="checkAddress">Delivery Address *</label>
+            <textarea id="checkAddress" placeholder="Full address with landmark" required style="min-height:80px"></textarea>
+            <p class="form-error">Please enter your address</p>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkCity">City *</label>
+              <input type="text" id="checkCity" placeholder="City" required>
+              <p class="form-error">Please enter your city</p>
+            </div>
+            <div class="form-group">
+              <label for="checkState">State *</label>
+              <select id="checkState" required>
+                <option value="">Select State</option>
+                <option>Maharashtra</option>
+                <option>Delhi</option>
+                <option>Karnataka</option>
+                <option>Tamil Nadu</option>
+                <option>Gujarat</option>
+                <option>Rajasthan</option>
+                <option>Uttar Pradesh</option>
+                <option>West Bengal</option>
+                <option>Telangana</option>
+                <option>Kerala</option>
+                <option>Other</option>
+              </select>
+              <p class="form-error">Please select your state</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;padding:10px 16px;border:1px solid var(--border-color);border-radius:var(--btn-radius);background:var(--bg-primary)">
+                <input type="radio" name="payment" value="cod" checked> 💵 Cash on Delivery
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;padding:10px 16px;border:1px solid var(--border-color);border-radius:var(--btn-radius);background:var(--bg-primary)">
+                <input type="radio" name="payment" value="upi"> 📱 UPI Payment
+              </label>
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;padding:10px 16px;border:1px solid var(--border-color);border-radius:var(--btn-radius);background:var(--bg-primary)">
+                <input type="radio" name="payment" value="card"> 💳 Card Payment
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full btn-lg" style="margin-top:12px">
+            Place Order 🎉
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">💎 JEWELORA</div>
+          <p>Elegance in Every Sparkle. Premium gold & silver jewellery crafted with love, designed for you.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">𝕗</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gold-rings.html">Gold Jewellery</a></li>
+            <li><a href="silver-rings.html">Silver Jewellery</a></li>
+            <li><a href="wedding-collection.html">Wedding Collection</a></li>
+            <li><a href="daily-wear.html">Daily Wear</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="earrings.html">Earrings</a></li>
+            <li><a href="bracelets.html">Bracelets</a></li>
+            <li><a href="anklets.html">Anklets</a></li>
+            <li><a href="pendant-sets.html">Pendant Sets</a></li>
+            <li><a href="gold-necklaces.html">Necklaces</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="index.html#contact">Contact Us</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 JEWELORA. All rights reserved. Crafted with ♥ in India.</p>
+        <div class="payment-icons">💳 🏦 📱 🔐</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== QUICK VIEW MODAL ===== -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-image grad-gold-1"></div>
+      <div class="modal-details">
+        <span class="modal-category">Category</span>
+        <h2 class="modal-title">Product Name</h2>
+        <div class="product-rating modal-rating"></div>
+        <p class="modal-desc">Description</p>
+        <div class="modal-price">₹0</div>
+        <div class="modal-specs"></div>
+        <div class="modal-size-select"></div>
+        <div class="modal-actions">
+          <button class="btn btn-gold btn-lg modal-add-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

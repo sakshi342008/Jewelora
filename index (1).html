@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JEWELORA - Elegance in Every Sparkle. Premium gold & silver jewellery at affordable prices. Shop rings, necklaces, earrings, bracelets & more.">
+  <title>JEWELORA | Elegance in Every Sparkle</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">💎</span>
+        <div>
+          <span class="logo-text">JEWELORA</span>
+          <span class="logo-tagline">Elegance in Every Sparkle</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Gold <span class="arrow">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="gold-rings.html"><span class="dd-icon">💍</span> Gold Rings</a></li>
+            <li><a href="gold-necklaces.html"><span class="dd-icon">📿</span> Gold Necklaces</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Silver <span class="arrow">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="silver-rings.html"><span class="dd-icon">💍</span> Silver Rings</a></li>
+            <li><a href="silver-necklaces.html"><span class="dd-icon">📿</span> Silver Necklaces</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Collections <span class="arrow">▼</span></a>
+          <ul class="dropdown">
+            <li><a href="earrings.html"><span class="dd-icon">✨</span> Earrings</a></li>
+            <li><a href="bracelets.html"><span class="dd-icon">⌚</span> Bracelets</a></li>
+            <li><a href="anklets.html"><span class="dd-icon">💫</span> Anklets</a></li>
+            <li><a href="pendant-sets.html"><span class="dd-icon">💎</span> Pendant Sets</a></li>
+            <li><a href="wedding-collection.html"><span class="dd-icon">👑</span> Wedding</a></li>
+            <li><a href="daily-wear.html"><span class="dd-icon">🌸</span> Daily Wear</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-action-btn" onclick="openSearch()" aria-label="Search">🔍</button>
+        <button class="nav-action-btn theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+        <a href="cart.html" class="nav-action-btn" aria-label="Shopping cart">
+          🛒
+          <span class="cart-count" style="display:none">0</span>
+        </a>
+        <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== SEARCH OVERLAY ===== -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" placeholder="Search for jewellery..." aria-label="Search products">
+      <button class="search-close" onclick="closeSearch()">✕</button>
+      <div class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <span class="hero-decor">💍</span>
+    <span class="hero-decor">✨</span>
+    <span class="hero-decor">💎</span>
+    <span class="hero-decor">👑</span>
+    <div class="hero-content">
+      <span class="hero-badge">✦ Premium Jewellery ✦</span>
+      <h1>Discover <span class="gold-text">Timeless</span> Elegance</h1>
+      <p>Unveil a world of exquisite gold &amp; silver jewellery, crafted with love and designed to make every moment sparkle. Affordable luxury starts here.</p>
+      <div class="hero-buttons">
+        <a href="gold-rings.html" class="btn btn-gold btn-lg">Shop Collection</a>
+        <a href="wedding-collection.html" class="btn btn-outline btn-lg">Wedding Special</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== USP BAR ===== -->
+  <section class="usp-bar">
+    <div class="container">
+      <div class="usp-grid">
+        <div class="usp-item">
+          <span class="usp-icon">🚚</span>
+          <div>
+            <h4>Free Shipping</h4>
+            <p>On orders above ₹2,000</p>
+          </div>
+        </div>
+        <div class="usp-item">
+          <span class="usp-icon">💎</span>
+          <div>
+            <h4>Certified Jewellery</h4>
+            <p>BIS Hallmarked Gold</p>
+          </div>
+        </div>
+        <div class="usp-item">
+          <span class="usp-icon">🔄</span>
+          <div>
+            <h4>Easy Returns</h4>
+            <p>30-day return policy</p>
+          </div>
+        </div>
+        <div class="usp-item">
+          <span class="usp-icon">🔒</span>
+          <div>
+            <h4>Secure Payment</h4>
+            <p>100% safe checkout</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Explore</span>
+        <h2>Shop by Category</h2>
+        <p>Find the perfect piece from our curated collections</p>
+      </div>
+      <div class="categories-grid">
+        <a href="gold-rings.html" class="category-card">
+          <div class="category-thumb grad-gold-1" style="font-size:64px">💍</div>
+          <div class="category-overlay">
+            <h3>Gold Rings</h3>
+            <p>22K & 18K Gold</p>
+            <span class="cat-arrow">→</span>
+          </div>
+        </a>
+        <a href="silver-rings.html" class="category-card">
+          <div class="category-thumb grad-silver-1" style="font-size:64px">💍</div>
+          <div class="category-overlay">
+            <h3>Silver Rings</h3>
+            <p>925 Sterling Silver</p>
+            <span class="cat-arrow">→</span>
+          </div>
+        </a>
+        <a href="gold-necklaces.html" class="category-card">
+          <div class="category-thumb grad-gold-3" style="font-size:64px">📿</div>
+          <div class="category-overlay">
+            <h3>Gold Necklaces</h3>
+            <p>Chains & Pendants</p>
+            <span class="cat-arrow">→</span>
+          </div>
+        </a>
+        <a href="earrings.html" class="category-card">
+          <div class="category-thumb grad-mixed-2" style="font-size:64px">✨</div>
+          <div class="category-overlay">
+            <h3>Earrings</h3>
+            <p>Jhumkas, Studs & Hoops</p>
+            <span class="cat-arrow">→</span>
+          </div>
+        </a>
+        <a href="bracelets.html" class="category-card">
+          <div class="category-thumb grad-gold-5" style="font-size:64px">⌚</div>
+          <div class="category-overlay">
+            <h3>Bracelets</h3>
+            <p>Bangles & Cuffs</p>
+            <span class="cat-arrow">→</span>
+          </div>
+        </a>
+        <a href="wedding-collection.html" class="category-card">
+          <div class="category-thumb grad-gold-7" style="font-size:64px">👑</div>
+          <div class="category-overlay">
+            <h3>Wedding Collection</h3>
+            <p>Bridal Jewellery Sets</p>
+            <span class="cat-arrow">→</span>
+          </div>
+        </a>
+        <a href="pendant-sets.html" class="category-card">
+          <div class="category-thumb grad-rose-1" style="font-size:64px">💎</div>
+          <div class="category-overlay">
+            <h3>Pendant Sets</h3>
+            <p>Matching Sets</p>
+            <span class="cat-arrow">→</span>
+          </div>
+        </a>
+        <a href="daily-wear.html" class="category-card">
+          <div class="category-thumb grad-gold-2" style="font-size:64px">🌸</div>
+          <div class="category-overlay">
+            <h3>Daily Wear</h3>
+            <p>Everyday Elegance</p>
+            <span class="cat-arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PRODUCTS ===== -->
+  <section class="section" id="featured" style="background: var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Bestsellers</span>
+        <h2>Featured Products</h2>
+        <p>Handpicked favourites loved by our customers</p>
+      </div>
+      <div class="featured-slider">
+        <div class="slider-track"></div>
+      </div>
+      <div class="slider-nav">
+        <button class="slider-btn slider-prev" aria-label="Previous">←</button>
+        <button class="slider-btn slider-next" aria-label="Next">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="section" id="whyUs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Why Jewelora</span>
+        <h2>Crafted with Passion</h2>
+        <p>What makes us the preferred choice for jewellery lovers</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">🏆</div>
+          <h3>Premium Quality</h3>
+          <p>Every piece is crafted using the finest materials with BIS hallmark certification for gold and purity guarantee for silver.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">💰</div>
+          <h3>Affordable Luxury</h3>
+          <p>We believe luxury should be accessible. Our curated collections start from just ₹499, making elegance affordable for all.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🎨</div>
+          <h3>Unique Designs</h3>
+          <p>From traditional Indian motifs to contemporary minimalism, our designs blend heritage with modern aesthetics.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">📦</div>
+          <h3>Beautiful Packaging</h3>
+          <p>Each piece arrives in an elegant gift-ready box with a certificate of authenticity and care instructions.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🤝</div>
+          <h3>Lifetime Exchange</h3>
+          <p>Enjoy hassle-free lifetime exchange on all gold jewellery. Your investment is always protected with us.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">⭐</div>
+          <h3>Trusted by Thousands</h3>
+          <p>Over 50,000 happy customers and counting. Read our reviews and see why people love shopping with us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section" id="testimonials" style="background: var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Reviews</span>
+        <h2>What Our Customers Say</h2>
+        <p>Real stories from real jewellery lovers</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="quote-icon">❝</div>
+          <p class="testimonial-text">The gold ring I ordered exceeded all my expectations. The craftsmanship is exquisite and it arrived in the most beautiful packaging. Absolutely love Jewelora!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">P</div>
+            <div class="author-info">
+              <h4>Priya Sharma</h4>
+              <p>Mumbai, Maharashtra</p>
+              <div class="testimonial-rating">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">❝</div>
+          <p class="testimonial-text">I bought the bridal set for my wedding and I was the most complimented bride! The quality is unmatched for the price. Thank you Jewelora for making my day special.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div class="author-info">
+              <h4>Ananya Reddy</h4>
+              <p>Hyderabad, Telangana</p>
+              <div class="testimonial-rating">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">❝</div>
+          <p class="testimonial-text">The silver collection is stunning! I gifted anklets to my sister and she absolutely loved them. Great quality, fast delivery, and amazing customer support.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div class="author-info">
+              <h4>Ritika Patel</h4>
+              <p>Ahmedabad, Gujarat</p>
+              <div class="testimonial-rating">★★★★☆</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter section" id="newsletter">
+    <div class="container">
+      <div class="newsletter-content">
+        <h2>Stay <span style="color:var(--gold-light)">Golden</span></h2>
+        <p>Subscribe for exclusive offers, new arrivals, and styling tips delivered to your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Enter your email address" required aria-label="Email for newsletter">
+          <button type="submit" class="btn btn-gold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Get in Touch</span>
+        <h2>Contact Us</h2>
+        <p>We'd love to hear from you</p>
+      </div>
+      <div class="contact-section">
+        <div class="contact-info">
+          <h3>Let's Connect</h3>
+          <p>Have a question about our products, need help with sizing, or want to discuss a custom design? We're here to help!</p>
+          <div class="contact-detail">
+            <span class="contact-icon">📍</span>
+            <div>
+              <h4>Visit Us</h4>
+              <p>123 Jewellers Lane, Zaveri Bazaar, Mumbai 400003</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-icon">📞</span>
+            <div>
+              <h4>Call Us</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-icon">✉️</span>
+            <div>
+              <h4>Email Us</h4>
+              <p>hello@jewelora.com</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-icon">🕐</span>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 10 AM – 8 PM</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactName">Full Name</label>
+              <input type="text" id="contactName" placeholder="Your name" required>
+              <p class="form-error">Please enter your name</p>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" placeholder="you@example.com" required>
+              <p class="form-error">Please enter a valid email</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contactSubject">Subject</label>
+            <select id="contactSubject">
+              <option value="">Select a topic</option>
+              <option value="order">Order Inquiry</option>
+              <option value="product">Product Question</option>
+              <option value="custom">Custom Design</option>
+              <option value="return">Return / Exchange</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" placeholder="Tell us how we can help..." required></textarea>
+            <p class="form-error">Please enter at least 10 characters</p>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full">Send Message</button>
+          <div class="form-success">✓ Message sent successfully! We'll get back to you soon.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">💎 JEWELORA</div>
+          <p>Elegance in Every Sparkle. Premium gold & silver jewellery crafted with love, designed for you.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">𝕗</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Pinterest">📌</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gold-rings.html">Gold Jewellery</a></li>
+            <li><a href="silver-rings.html">Silver Jewellery</a></li>
+            <li><a href="wedding-collection.html">Wedding Collection</a></li>
+            <li><a href="daily-wear.html">Daily Wear</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="earrings.html">Earrings</a></li>
+            <li><a href="bracelets.html">Bracelets</a></li>
+            <li><a href="anklets.html">Anklets</a></li>
+            <li><a href="pendant-sets.html">Pendant Sets</a></li>
+            <li><a href="gold-necklaces.html">Necklaces</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 JEWELORA. All rights reserved. Crafted with ♥ in India.</p>
+        <div class="payment-icons">💳 🏦 📱 🔐</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== QUICK VIEW MODAL ===== -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-image grad-gold-1"></div>
+      <div class="modal-details">
+        <span class="modal-category">Category</span>
+        <h2 class="modal-title">Product Name</h2>
+        <div class="product-rating modal-rating"></div>
+        <p class="modal-desc">Description</p>
+        <div class="modal-price">₹0</div>
+        <div class="modal-specs"></div>
+        <div class="modal-size-select"></div>
+        <div class="modal-actions">
+          <button class="btn btn-gold btn-lg modal-add-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <!-- ===== TOAST ===== -->
+
+  <script src="script.js"></script>
+</body>
+</html>
